@@ -1,0 +1,267 @@
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 28.3052
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 12.9947
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 30.6596
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings, validation, and partial conflicts
+    ok 4 - handles weekly recurring bookings, validation, and partial conflicts
+      ---
+      duration_ms: 19.6731
+      type: 'test'
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 5 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 23.2273
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 6 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 14.5876
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 7 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 1.8691
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 8 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 14.4327
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 9 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 20.5331
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 10 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 19.0021
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 11 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 1.4432
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 12 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 14.7583
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 13 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 20.129
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 14 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 20.1353
+      type: 'test'
+      ...
+    1..14
+ok 1 - Booking API
+  ---
+  duration_ms: 435.3699
+  type: 'suite'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 1.4276
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.1853
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 1.7861
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 0.9947
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.1876
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.1761
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.1465
+      type: 'test'
+      ...
+    1..7
+ok 2 - date helpers
+  ---
+  duration_ms: 5.9064
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: rejects a title made of spaces only
+    ok 1 - rejects a title made of spaces only
+      ---
+      duration_ms: 10.7528
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 2 - rejects a date that does not exist
+      ---
+      duration_ms: 4.176
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 3 - rejects a room that does not exist
+      ---
+      duration_ms: 3.3839
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 4 - moves a booking to a free time
+      ---
+      duration_ms: 24.8932
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 5 - refuses to move a booking onto another one
+      ---
+      duration_ms: 23.3033
+      type: 'test'
+      ...
+    # Subtest: rejects malformed, empty, null, non-object, and missing-field payloads on POST /api/bookings without crashing
+    not ok 6 - rejects malformed, empty, null, non-object, and missing-field payloads on POST /api/bookings without crashing
+      ---
+      duration_ms: 9.0286
+      type: 'test'
+      location: 'C:\\Users\\LE DONG\\Downloads\\homework-session-13-bank\\ex02\\app\\tests\\safety.api.test.js:66:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        async Object.api (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/safety.api.test.js:77:30)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: rejects malformed, null, non-object, and invalid-scope payloads on cancel endpoints without crashing or cancelling
+    not ok 7 - rejects malformed, null, non-object, and invalid-scope payloads on cancel endpoints without crashing or cancelling
+      ---
+      duration_ms: 3.7266
+      type: 'test'
+      location: 'C:\\Users\\LE DONG\\Downloads\\homework-session-13-bank\\ex02\\app\\tests\\safety.api.test.js:81:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/safety.api.test.js:82:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: rejects malformed, empty, null, and non-object payloads on PATCH /api/bookings/:id/reschedule without crashing
+    not ok 8 - rejects malformed, empty, null, and non-object payloads on PATCH /api/bookings/:id/reschedule without crashing
+      ---
+      duration_ms: 1.751
+      type: 'test'
+      location: 'C:\\Users\\LE DONG\\Downloads\\homework-session-13-bank\\ex02\\app\\tests\\safety.api.test.js:97:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/safety.api.test.js:98:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: allows cancelling with an empty body as single scope
+    not ok 9 - allows cancelling with an empty body as single scope
+      ---
+      duration_ms: 2.6965
+      type: 'test'
+      location: 'C:\\Users\\LE DONG\\Downloads\\homework-session-13-bank\\ex02\\app\\tests\\safety.api.test.js:108:3'
+      failureType: 'testCodeFailure'
+      error: 'fetch failed'
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        node:internal/deps/undici/undici:13510:13
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Object.api (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/server-helper.js:31:22)
+        async TestContext.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/tests/safety.api.test.js:109:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..9
+not ok 3 - Booking API safety
+  ---
+  duration_ms: 269.3103
+  type: 'suite'
+  location: 'C:\\Users\\LE DONG\\Downloads\\homework-session-13-bank\\ex02\\app\\tests\\safety.api.test.js:8:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 30
+# suites 3
+# pass 26
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 563.7154
+

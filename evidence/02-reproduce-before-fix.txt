@@ -1,0 +1,124 @@
+=== PROBE MODE: BEFORE ===
+
+| STT | Đường gọi | Dữ liệu gửi | Máy chủ trả | Còn chạy? | Lỗi ghi nhận |
+|---|---|---|---|---|---|
+| 1 | Đặt lịch `POST /api/bookings` | `{bad` | Không trả lời (ECONNRESET) | Không (exit 1) | SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |
+| 2 | Đặt lịch `POST /api/bookings` | `(để trống)` | Không trả lời (ECONNRESET) | Không (exit 1) | SyntaxError: Unexpected end of JSON input |
+| 3 | Đặt lịch `POST /api/bookings` | `null` | Không trả lời (ECONNRESET) | Không (exit 1) | TypeError: Cannot destructure property 'roomId' of 'body' as it is null. |
+| 4 | Đặt lịch `POST /api/bookings` | `{}` | 400 {"error":"Thông tin chưa hợp lệ"} | Có | (node:5132) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 5 | Đặt lịch `POST /api/bookings` | `[]` | 400 {"error":"Thông tin chưa hợp lệ"} | Có | (node:11100) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 6 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `{bad` | Không trả lời (ECONNRESET) | Không (exit 1) | SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |
+| 7 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `(để trống)` | 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | Có | (node:26556) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 8 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `null` | 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | Có | (node:1648) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 9 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `{}` | 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | Có | (node:23476) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 10 | Hủy lịch (POST) `POST /api/bookings/1/cancel` | `{bad` | Không trả lời (ECONNRESET) | Không (exit 1) | SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |
+| 11 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `{bad` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:9292) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 12 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `(để trống)` | 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"} | Có | (node:23020) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 13 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `null` | 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"} | Có | (node:22392) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 14 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `{}` | 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"} | Có | (node:21812) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+
+=== CHI TIẾT STDERR ===
+
+--- #1 POST /api/bookings body={bad ---
+(node:24508) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+--- #2 POST /api/bookings body=(để trống) ---
+(node:15104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+
+
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:110:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+--- #3 POST /api/bookings body=null ---
+(node:17520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:112
+      roomId,
+      ^
+
+TypeError: Cannot destructure property 'roomId' of 'body' as it is null.
+    at Server.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:112:7)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+--- #4 POST /api/bookings body={} ---
+(node:5132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #5 POST /api/bookings body=[] ---
+(node:11100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #6 PATCH /api/bookings/1/cancel body={bad ---
+(node:14648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:201:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+--- #7 PATCH /api/bookings/1/cancel body=(để trống) ---
+(node:26556) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #8 PATCH /api/bookings/1/cancel body=null ---
+(node:1648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #9 PATCH /api/bookings/1/cancel body={} ---
+(node:23476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #10 POST /api/bookings/1/cancel body={bad ---
+(node:22712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+<anonymous_script>:1
+{bad
+ ^
+
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at Server.<anonymous> (file:///C:/Users/LE%20DONG/Downloads/homework-session-13-bank/ex02/app/server/index.js:201:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.18.0
+
+--- #11 PATCH /api/bookings/1/reschedule body={bad ---
+(node:9292) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #12 PATCH /api/bookings/1/reschedule body=(để trống) ---
+(node:23020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #13 PATCH /api/bookings/1/reschedule body=null ---
+(node:22392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #14 PATCH /api/bookings/1/reschedule body={} ---
+(node:21812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

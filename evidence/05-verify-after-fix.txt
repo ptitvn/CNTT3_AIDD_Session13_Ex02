@@ -1,0 +1,77 @@
+=== PROBE MODE: AFTER ===
+
+| STT | Đường gọi | Dữ liệu gửi | Máy chủ trả | Còn chạy? | Lỗi ghi nhận |
+|---|---|---|---|---|---|
+| 1 | Đặt lịch `POST /api/bookings` | `{bad` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:7920) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 2 | Đặt lịch `POST /api/bookings` | `(để trống)` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:25100) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 3 | Đặt lịch `POST /api/bookings` | `null` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:7148) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 4 | Đặt lịch `POST /api/bookings` | `{}` | 400 {"error":"Thông tin chưa hợp lệ"} | Có | (node:2928) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 5 | Đặt lịch `POST /api/bookings` | `[]` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:22840) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 6 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `{bad` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:25936) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 7 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `(để trống)` | 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | Có | (node:14536) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 8 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `null` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:18488) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 9 | Hủy lịch (PATCH) `PATCH /api/bookings/1/cancel` | `{}` | 200 {"ok":true,"id":1,"status":"cancelled","cancelledIds":[1]} | Có | (node:20616) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 10 | Hủy lịch (POST) `POST /api/bookings/1/cancel` | `{bad` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:21748) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 11 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `{bad` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:23316) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 12 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `(để trống)` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:20412) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 13 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `null` | 400 {"error":"Dữ liệu không hợp lệ"} | Có | (node:948) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+| 14 | Đổi giờ (PATCH) `PATCH /api/bookings/1/reschedule` | `{}` | 400 {"error":"Giờ kết thúc phải sau giờ bắt đầu"} | Có | (node:4484) ExperimentalWarning: SQLite is an experimental feature and might change at any time |
+
+=== CHI TIẾT STDERR ===
+
+--- #1 POST /api/bookings body={bad ---
+(node:7920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #2 POST /api/bookings body=(để trống) ---
+(node:25100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #3 POST /api/bookings body=null ---
+(node:7148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #4 POST /api/bookings body={} ---
+(node:2928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #5 POST /api/bookings body=[] ---
+(node:22840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #6 PATCH /api/bookings/1/cancel body={bad ---
+(node:25936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #7 PATCH /api/bookings/1/cancel body=(để trống) ---
+(node:14536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #8 PATCH /api/bookings/1/cancel body=null ---
+(node:18488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #9 PATCH /api/bookings/1/cancel body={} ---
+(node:20616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #10 POST /api/bookings/1/cancel body={bad ---
+(node:21748) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #11 PATCH /api/bookings/1/reschedule body={bad ---
+(node:23316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #12 PATCH /api/bookings/1/reschedule body=(để trống) ---
+(node:20412) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #13 PATCH /api/bookings/1/reschedule body=null ---
+(node:948) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+--- #14 PATCH /api/bookings/1/reschedule body={} ---
+(node:4484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+

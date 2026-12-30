@@ -1,0 +1,106 @@
+diff --git a/server/index.js b/server/index.js
+index 6cedea2..b25bc07 100644
+--- a/server/index.js
++++ b/server/index.js
+@@ -37,6 +37,23 @@ const send = (response, status, body) => {
+   response.end(JSON.stringify(body));
+ };
+ 
++const isPlainObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
++
++const readJsonObject = async (request, {allowEmpty = false} = {}) => {
++  let raw = '';
++  for await (const chunk of request) raw += chunk;
++  if (!raw.trim()) {
++    return allowEmpty ? {ok: true, data: {}} : {ok: false};
++  }
++  try {
++    const parsed = JSON.parse(raw);
++    if (!isPlainObject(parsed)) return {ok: false};
++    return {ok: true, data: parsed};
++  } catch {
++    return {ok: false};
++  }
++};
++
+ const sendStatic = (response, filePath, headOnly) => {
+   const ext = extname(filePath).toLowerCase();
+   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+@@ -74,6 +91,7 @@ const serveFrontend = (request, response, pathname) => {
+ };
+ 
+ createServer(async (request, response) => {
++  try {
+   const url = new URL(request.url, 'http://localhost');
+   if (request.method === 'GET' && url.pathname === '/api/health') {
+     return send(response, 200, {ok: true});
+@@ -105,9 +123,11 @@ createServer(async (request, response) => {
+   }
+ 
+   if (request.method === 'POST' && url.pathname === '/api/bookings') {
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    const body = JSON.parse(raw);
++    const parsedBody = await readJsonObject(request);
++    if (!parsedBody.ok) {
++      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
++    }
++    const body = parsedBody.data;
+     const {
+       roomId,
+       owner,
+@@ -194,13 +214,15 @@ createServer(async (request, response) => {
+   const cancelMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/cancel$/);
+   if ((request.method === 'PATCH' || request.method === 'POST') && cancelMatch) {
+     const bookingId = Number(cancelMatch[1]);
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    let scope = 'single';
+-    if (raw.trim()) {
+-      const parsed = JSON.parse(raw);
+-      if (parsed?.scope === 'following') scope = 'following';
++    const parsedBody = await readJsonObject(request, {allowEmpty: true});
++    if (!parsedBody.ok) {
++      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
++    }
++    const {scope: rawScope} = parsedBody.data;
++    if (rawScope !== undefined && rawScope !== 'single' && rawScope !== 'following') {
++      return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+     }
++    const scope = rawScope === 'following' ? 'following' : 'single';
+ 
+     const existing = db
+       .prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?')
+@@ -239,16 +261,12 @@ createServer(async (request, response) => {
+   const rescheduleMatch = url.pathname.match(/^\/api\/bookings\/(\d+)\/reschedule$/);
+   if (request.method === 'PATCH' && rescheduleMatch) {
+     const bookingId = Number(rescheduleMatch[1]);
+-    let raw = '';
+-    for await (const chunk of request) raw += chunk;
+-    let payload;
+-    try {
+-      payload = (raw.trim() && JSON.parse(raw)) || {};
+-    } catch {
++    const parsedBody = await readJsonObject(request);
++    if (!parsedBody.ok) {
+       return send(response, 400, {error: 'Dữ liệu không hợp lệ'});
+     }
+ 
+-    const {startTime, endTime} = payload;
++    const {startTime, endTime} = parsedBody.data;
+     if (!isValidTimeRange(startTime, endTime)) {
+       return send(response, 400, {error: 'Giờ kết thúc phải sau giờ bắt đầu'});
+     }
+@@ -288,4 +306,11 @@ createServer(async (request, response) => {
+     }
+   }
+   return send(response, 404, {error: 'Không tìm thấy'});
++  } catch (error) {
++    console.error(error);
++    if (!response.headersSent) {
++      return send(response, 500, {error: 'Lỗi máy chủ nội bộ'});
++    }
++    response.end();
++  }
+ }).listen(port, () => console.log(`App listening on port ${port}`));
+
